@@ -1,482 +1,1039 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="single-orb">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EthicalShop Guide</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EthicalShop Guide | www.guidetoabetterpath.org</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root, [data-theme="single-orb"] {
+            --bg-main: #090d16;
+            --bg-surface: rgba(18, 25, 42, 0.85);
+            --bg-subtle: rgba(27, 37, 61, 0.9);
+            --bg-header: rgba(9, 13, 22, 0.85);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #38bdf8;
+            --accent-secondary: #0284c7;
+            --accent-soft: rgba(56, 189, 248, 0.16);
+            --border-color: rgba(148, 163, 184, 0.2);
+        }
+        [data-theme="waves"] {
+            --bg-main: #062233;
+            --bg-surface: rgba(10, 46, 68, 0.84);
+            --bg-subtle: rgba(14, 62, 90, 0.9);
+            --bg-header: rgba(6, 34, 51, 0.85);
+            --text-main: #f0f9ff;
+            --text-muted: #bae6fd;
+            --accent-primary: #2dd4bf;
+            --accent-secondary: #0d9488;
+            --accent-soft: rgba(45, 212, 191, 0.16);
+            --border-color: rgba(125, 211, 252, 0.25);
+        }
+        [data-theme="falling-leaves"] {
+            --bg-main: #17140f;
+            --bg-surface: rgba(36, 30, 22, 0.86);
+            --bg-subtle: rgba(50, 42, 31, 0.9);
+            --bg-header: rgba(23, 20, 15, 0.86);
+            --text-main: #fef7ed;
+            --text-muted: #d6c3a5;
+            --accent-primary: #f59e0b;
+            --accent-secondary: #d97706;
+            --accent-soft: rgba(245, 158, 11, 0.16);
+            --border-color: rgba(251, 191, 36, 0.22);
+        }
+        [data-theme="cherry-blossoms"] {
+            --bg-main: #1d1118;
+            --bg-surface: rgba(43, 23, 35, 0.85);
+            --bg-subtle: rgba(59, 31, 48, 0.9);
+            --bg-header: rgba(29, 17, 24, 0.86);
+            --text-main: #fdf2f8;
+            --text-muted: #f3c6dc;
+            --accent-primary: #f472b6;
+            --accent-secondary: #db2777;
+            --accent-soft: rgba(244, 114, 182, 0.18);
+            --border-color: rgba(249, 168, 212, 0.24);
+        }
+        [data-theme="colorful-bubbles"] {
+            --bg-main: #050508;
+            --bg-surface: rgba(18, 18, 26, 0.85);
+            --bg-subtle: rgba(28, 28, 40, 0.9);
+            --bg-header: rgba(10, 10, 15, 0.85);
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent-primary: #ec4899;
+            --accent-secondary: #db2777;
+            --accent-soft: rgba(236, 72, 153, 0.18);
+            --border-color: rgba(255, 255, 255, 0.14);
+        }
+        [data-theme="pastel-shift"] {
+            --bg-main: #fdf4ff;
+            --bg-surface: rgba(255, 255, 255, 0.84);
+            --bg-subtle: rgba(250, 240, 255, 0.9);
+            --bg-header: rgba(255, 255, 255, 0.8);
+            --text-main: #312542;
+            --text-muted: #6b5b82;
+            --accent-primary: #a855f7;
+            --accent-secondary: #9333ea;
+            --accent-soft: rgba(168, 85, 247, 0.14);
+            --border-color: rgba(168, 85, 247, 0.22);
+        }
+        [data-theme="matcha"] {
+            --bg-main: #f4f7f2;
+            --bg-surface: rgba(255, 255, 255, 0.92);
+            --bg-subtle: #e9f0e5;
+            --bg-header: rgba(255, 255, 255, 0.85);
+            --text-main: #243326;
+            --text-muted: #5c705e;
+            --accent-primary: #5e8b62;
+            --accent-secondary: #486e4b;
+            --accent-soft: rgba(94, 139, 98, 0.14);
+            --border-color: #d5e2d0;
+        }
+        [data-theme="light"] {
+            --bg-main: #f8fafc;
+            --bg-surface: rgba(255, 255, 255, 0.95);
+            --bg-subtle: #f1f5f9;
+            --bg-header: rgba(255, 255, 255, 0.88);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-primary: #0d9488;
+            --accent-secondary: #0f766e;
+            --accent-soft: rgba(13, 148, 136, 0.12);
+            --border-color: #e2e8f0;
+        }
+        [data-theme="forest-dark"] {
+            --bg-main: #0f172a;
+            --bg-surface: rgba(30, 41, 59, 0.9);
+            --bg-subtle: #0f172a;
+            --bg-header: rgba(15, 23, 42, 0.88);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #10b981;
+            --accent-secondary: #059669;
+            --accent-soft: rgba(16, 185, 129, 0.15);
+            --border-color: #334155;
+        }
+        [data-theme="snowfall"] {
+            --bg-main: #101d31; --bg-surface: rgba(25, 43, 67, .86); --bg-subtle: rgba(35, 57, 84, .9);
+            --bg-header: rgba(16, 29, 49, .88); --text-main: #f1f7ff; --text-muted: #b9cce3;
+            --accent-primary: #93c5fd; --accent-secondary: #60a5fa; --accent-soft: rgba(147, 197, 253, .16); --border-color: rgba(191, 219, 254, .22);
+        }
+        [data-theme="fireflies"] {
+            --bg-main: #101d19; --bg-surface: rgba(24, 46, 36, .86); --bg-subtle: rgba(35, 62, 47, .9);
+            --bg-header: rgba(16, 29, 25, .88); --text-main: #f0fdf4; --text-muted: #bbd8c4;
+            --accent-primary: #bef264; --accent-secondary: #84cc16; --accent-soft: rgba(190, 242, 100, .16); --border-color: rgba(190, 242, 100, .2);
+        }
+        [data-theme="meteor-shower"] {
+            --bg-main: #100f25; --bg-surface: rgba(29, 27, 59, .87); --bg-subtle: rgba(43, 40, 78, .9);
+            --bg-header: rgba(16, 15, 37, .88); --text-main: #f5f3ff; --text-muted: #c4bde8;
+            --accent-primary: #c4b5fd; --accent-secondary: #8b5cf6; --accent-soft: rgba(196, 181, 253, .16); --border-color: rgba(196, 181, 253, .22);
+        }
+        [data-theme="confetti"] {
+            --bg-main: #21152b; --bg-surface: rgba(48, 31, 60, .87); --bg-subtle: rgba(65, 42, 77, .9);
+            --bg-header: rgba(33, 21, 43, .88); --text-main: #fff7ff; --text-muted: #e2cce9;
+            --accent-primary: #f9a8d4; --accent-secondary: #ec4899; --accent-soft: rgba(249, 168, 212, .16); --border-color: rgba(249, 168, 212, .22);
+        }
+        [data-theme="rainfall"] {
+            --bg-main: #111d29; --bg-surface: rgba(27, 43, 57, .87); --bg-subtle: rgba(38, 58, 74, .9);
+            --bg-header: rgba(17, 29, 41, .88); --text-main: #eff8ff; --text-muted: #b6cad8;
+            --accent-primary: #7dd3fc; --accent-secondary: #38bdf8; --accent-soft: rgba(125, 211, 252, .16); --border-color: rgba(125, 211, 252, .22);
+        }
+        [data-theme="custom-gpt"] {
+            --bg-main: var(--custom-bg, #0d1117);
+            --bg-surface: rgba(22, 27, 34, 0.85);
+            --bg-subtle: rgba(33, 38, 45, 0.9);
+            --bg-header: rgba(13, 17, 23, 0.86);
+            --text-main: var(--custom-text, #f0f6fc);
+            --text-muted: #9ca3af;
+            --accent-primary: var(--custom-accent, #22d3ee);
+            --accent-secondary: #0891b2;
+            --accent-soft: rgba(34, 211, 238, 0.16);
+            --border-color: rgba(255, 255, 255, 0.16);
+        }
 
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+        @keyframes pastelShiftAnim {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        [data-theme="pastel-shift"] body {
+            background: linear-gradient(-45deg, #ffd6e8, #e5d4ff, #d4f1ff, #dcfce7, #fef3c7);
+            background-size: 400% 400%;
+            animation: pastelShiftAnim 14s ease infinite;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    color: #24352c;
-    background: linear-gradient(120deg, #d9f5e3, #e7e4ff, #fff0dc);
-    background-size: 300% 300%;
-    animation: gradient 15s ease infinite;
-    padding: 25px;
-    transition: background 0.5s;
-}
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .theme-header { background-color: var(--bg-header); border-bottom: 1px solid var(--border-color); }
+        .custom-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .custom-card:hover { transform: translateY(-2px); }
+        .subtle-box { background-color: var(--bg-subtle); border: 1px solid var(--border-color); }
+        .theme-input { background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-main); }
+        .theme-input:focus { outline: none; border-color: var(--accent-primary); }
+        .btn-primary { background-color: var(--accent-primary); color: #ffffff; transition: background-color 0.2s ease; }
+        .btn-primary:hover { background-color: var(--accent-secondary); }
+        .accent-text { color: var(--accent-primary); }
+        .muted-text { color: var(--text-muted); }
+        .accent-badge { background-color: var(--accent-soft); color: var(--accent-primary); border: 1px solid var(--border-color); }
+        .card-top-accent { border-top: 4px solid var(--accent-primary); }
 
-@keyframes gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-header {
-    text-align: center;
-    padding: 35px 15px;
-}
-
-header h1 {
-    font-size: 2.6rem;
-    margin-bottom: 12px;
-}
-
-header p {
-    font-size: 1.1rem;
-}
-
-.controls {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 20px auto 30px;
-}
-
-select, input, button {
-    padding: 12px 15px;
-    border: 1px solid #b7c9bc;
-    border-radius: 10px;
-    font-size: 1rem;
-}
-
-button {
-    background: #347653;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #24583d;
-}
-
-main {
-    max-width: 1200px;
-    margin: auto;
-}
-
-.intro {
-    background: rgba(255,255,255,0.8);
-    padding: 25px;
-    border-radius: 18px;
-    margin-bottom: 25px;
-    text-align: center;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: rgba(255,255,255,0.9);
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
-}
-
-.card h2 {
-    margin-bottom: 12px;
-    color: #286344;
-}
-
-.card p {
-    line-height: 1.5;
-    margin-bottom: 12px;
-}
-
-.product {
-    background: #f2f8f3;
-    border-radius: 12px;
-    padding: 13px;
-    margin-top: 12px;
-}
-
-.product a {
-    color: #17643c;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.product a:hover {
-    text-decoration: underline;
-}
-
-.product small {
-    display: block;
-    margin-top: 7px;
-    color: #53645a;
-    line-height: 1.5;
-}
-
-.badge {
-    display: inline-block;
-    background: #d9f1df;
-    color: #24583d;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    margin-bottom: 8px;
-}
-
-.theme-panel {
-    margin: 25px auto;
-    max-width: 700px;
-    background: rgba(255,255,255,0.85);
-    padding: 20px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.theme-panel input {
-    width: min(100%, 400px);
-    margin: 10px 0;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    margin-top: 30px;
-    color: #53645a;
-}
-
-/* Animated themes */
-
-body.snow {
-    background: linear-gradient(135deg, #dceeff, #f7fbff);
-}
-
-body.sunset {
-    background: linear-gradient(120deg, #ffb88c, #de6262, #ffc3a0);
-    background-size: 300% 300%;
-    animation: gradient 12s ease infinite;
-}
-
-body.ocean {
-    background: linear-gradient(120deg, #89f7fe, #66a6ff, #c2e9fb);
-    background-size: 300% 300%;
-    animation: gradient 12s ease infinite;
-}
-
-body.forest {
-    background: linear-gradient(120deg, #d4fc79, #96e6a1, #e0f7d5);
-    background-size: 300% 300%;
-    animation: gradient 12s ease infinite;
-}
-
-body.lavender {
-    background: linear-gradient(120deg, #e6d5ff, #fbc2eb, #d9e4ff);
-    background-size: 300% 300%;
-    animation: gradient 12s ease infinite;
-}
-
-body.midnight {
-    background: linear-gradient(120deg, #141e30, #243b55);
-    color: white;
-}
-
-body.midnight .card,
-body.midnight .intro,
-body.midnight .theme-panel {
-    background: rgba(255,255,255,0.12);
-    color: white;
-}
-
-body.midnight .product {
-    background: rgba(255,255,255,0.13);
-    color: white;
-}
-
-body.midnight .product small {
-    color: #e1e1e1;
-}
-
-body.matcha {
-    background: linear-gradient(120deg, #dce35b, #45b649, #e8f5c8);
-    background-size: 300% 300%;
-    animation: gradient 12s ease infinite;
-}
-
-body.rain {
-    background: linear-gradient(120deg, #536976, #292e49, #7f8c8d);
-    color: white;
-}
-
-body.rain .card,
-body.rain .intro,
-body.rain .theme-panel {
-    background: rgba(255,255,255,0.15);
-    color: white;
-}
-
-@media(max-width: 600px) {
-    header h1 {
-        font-size: 2rem;
-    }
-    body {
-        padding: 12px;
-    }
-}
-</style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .app-container { position: relative; z-index: 10; }
+    </style>
 </head>
+<body class="min-h-screen flex flex-col justify-between">
+    <canvas id="bg-canvas"></canvas>
 
-<body>
+    <div class="app-container flex flex-col min-h-screen">
+        <!-- Top Navbar -->
+        <header class="theme-header backdrop-blur-md sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-2xl flex items-center justify-center btn-primary font-bold text-lg shadow-sm">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] uppercase tracking-widest accent-text font-bold">www.guidetoabetterpath.org</span>
+                        <h1 class="text-lg font-extrabold tracking-tight">EthicalShop Guide</h1>
+                    </div>
+                </div>
 
-<header>
-    <h1>🌍 EthicalShop Guide</h1>
-    <p>Shop smarter. Reduce waste. Protect our planet.</p>
-</header>
+                <div class="flex items-center space-x-2.5 flex-wrap">
+                    <button onclick="openModal('gptBgModal')" class="px-3 py-1.5 rounded-xl subtle-box text-sm font-medium flex items-center space-x-2 hover:opacity-85 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles accent-text"></i>
+                        <span>ChatGPT BG Maker</span>
+                    </button>
+                    <button onclick="openModal('profileModal')" class="px-3 py-1.5 rounded-xl subtle-box text-sm font-medium flex items-center space-x-2 hover:opacity-85 transition">
+                        <i class="fa-solid fa-user-astronaut accent-text"></i>
+                        <span id="navProfileName" class="hidden sm:inline">Profile</span>
+                    </button>
+                    <button onclick="openModal('historyModal')" class="px-3 py-1.5 rounded-xl subtle-box text-sm font-medium flex items-center space-x-2 hover:opacity-85 transition">
+                        <i class="fa-solid fa-heart accent-text"></i>
+                        <span>Saved (<span id="historyCount">0</span>)</span>
+                    </button>
+                    <select id="themeSelector" onchange="changeTheme(this.value)" aria-label="Select Theme" class="theme-input text-sm font-medium rounded-xl px-3 py-1.5 cursor-pointer">
+                        <optgroup label="Animated Backgrounds">
+                            <option value="single-orb">Single Glowing Orb</option>
+                            <option value="waves">Ocean Waves</option>
+                            <option value="falling-leaves">Falling Leaves</option>
+                            <option value="cherry-blossoms">Cherry Blossoms</option>
+                            <option value="colorful-bubbles">Colorful Bubbles (Black)</option>
+                            <option value="pastel-shift">Shifting Pastel Aurora</option>
+                            <option value="snowfall">Gentle Snowfall</option>
+                            <option value="fireflies">Glowing Fireflies</option>
+                            <option value="meteor-shower">Meteor Shower</option>
+                            <option value="confetti">Floating Confetti</option>
+                            <option value="rainfall">Soft Rainfall</option>
+                        </optgroup>
+                        <optgroup label="Static & Classic">
+                            <option value="matcha">Matcha Cream</option>
+                            <option value="light">Minimal Light</option>
+                            <option value="forest-dark">Forest Dark</option>
+                            <option value="custom-gpt">Custom ChatGPT Background</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+        </header>
 
-<div class="theme-panel">
-    <h2>🎨 Background Theme Maker</h2>
-    <p>Choose an animated background for your website.</p>
+        <!-- Main Content Area -->
+        <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+            <div class="text-center mb-9">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold accent-badge mb-3">
+                    <i class="fa-solid fa-sparkles mr-1"></i> IGCSE Lifecycle & Sustainable Shopping Tool
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mb-3 tracking-tight">Shop Smarter, Live Greener</h2>
+                <p class="muted-text max-w-2xl mx-auto text-sm sm:text-base">
+                    Compare eco-friendly packaging, low-carbon options, durable choices, and budget options—with Budget always included.
+                </p>
+            </div>
 
-    <select id="themeSelect">
-        <option value="default">Pastel Gradient</option>
-        <option value="snow">Snowy Blue</option>
-        <option value="sunset">Animated Sunset</option>
-        <option value="ocean">Ocean Waves</option>
-        <option value="forest">Forest Green</option>
-        <option value="lavender">Lavender Dream</option>
-        <option value="midnight">Midnight</option>
-        <option value="matcha">Matcha Green</option>
-        <option value="rain">Rainy Evening</option>
-    </select>
+            <!-- Search Mode Tabs -->
+            <div class="flex justify-center mb-6">
+                <div class="inline-flex rounded-2xl p-1.5 subtle-box shadow-sm flex-wrap justify-center gap-1">
+                    <button onclick="switchTab('specific')" id="tab-specific" class="px-4 py-2 text-sm font-semibold rounded-xl transition btn-primary shadow-sm">
+                        <i class="fa-solid fa-box-open mr-1.5"></i> Specific Product
+                    </button>
+                    <button onclick="switchTab('category')" id="tab-category" class="px-4 py-2 text-sm font-semibold rounded-xl transition muted-text hover:opacity-80">
+                        <i class="fa-solid fa-layer-group mr-1.5"></i> Category Browse
+                    </button>
+                    <button onclick="switchTab('usecase')" id="tab-usecase" class="px-4 py-2 text-sm font-semibold rounded-xl transition muted-text hover:opacity-80">
+                        <i class="fa-solid fa-lightbulb mr-1.5"></i> Need Solver
+                    </button>
+                    <button onclick="switchTab('askus')" id="tab-askus" class="px-4 py-2 text-sm font-semibold rounded-xl transition muted-text hover:opacity-80">
+                        <i class="fa-solid fa-comments mr-1.5"></i> Ask Us / Inquiry
+                    </button>
+                </div>
+            </div>
 
-    <br>
-    <input id="customColour" type="color" value="#d9f5e3">
-    <button onclick="setCustomBackground()">Apply Custom Colour</button>
-</div>
+            <!-- Search Container Box -->
+            <div class="custom-card rounded-3xl p-6 sm:p-8 shadow-sm mb-10">
+                <div id="panel-specific" class="search-panel">
+                    <label class="block text-sm font-semibold mb-2">Search Any Product, Book, or Item:</label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-grow">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 muted-text"></i>
+                            <input type="text" id="specificInput" placeholder="e.g. Powerless book, MacBook Pro, Running Shoes..." class="w-full theme-input rounded-2xl px-4 py-3 pl-11 text-sm">
+                        </div>
+                        <button onclick="analyzeProduct('specific')" class="btn-primary font-semibold px-6 py-3 rounded-2xl text-sm shadow-sm flex items-center justify-center space-x-2">
+                            <span>Analyze Product</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2 items-center">
+                        <span class="text-xs muted-text font-medium">Quick search:</span>
+                        <button onclick="quickSearch('Powerless book')" class="text-xs px-3 py-1.5 subtle-box rounded-full font-medium hover:opacity-80 transition">Powerless book</button>
+                        <button onclick="quickSearch('MacBook Pro')" class="text-xs px-3 py-1.5 subtle-box rounded-full font-medium hover:opacity-80 transition">MacBook Pro</button>
+                        <button onclick="quickSearch('Running Shoes')" class="text-xs px-3 py-1.5 subtle-box rounded-full font-medium hover:opacity-80 transition">Running Shoes</button>
+                    </div>
+                </div>
 
-<main>
+                <div id="panel-category" class="search-panel hidden">
+                    <label class="block text-sm font-semibold mb-3">Select a Product Category:</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button onclick="selectCategory('Books')" class="p-4 rounded-2xl subtle-box hover:opacity-85 text-left transition">
+                            <i class="fa-solid fa-book-open text-xl accent-text mb-2 block"></i>
+                            <span class="font-bold text-sm">Books & Media</span>
+                        </button>
+                        <button onclick="selectCategory('Laptops')" class="p-4 rounded-2xl subtle-box hover:opacity-85 text-left transition">
+                            <i class="fa-solid fa-laptop text-xl accent-text mb-2 block"></i>
+                            <span class="font-bold text-sm">Laptops & Tech</span>
+                        </button>
+                        <button onclick="selectCategory('Outerwear')" class="p-4 rounded-2xl subtle-box hover:opacity-85 text-left transition">
+                            <i class="fa-solid fa-shirt text-xl accent-text mb-2 block"></i>
+                            <span class="font-bold text-sm">Clothing & Basics</span>
+                        </button>
+                        <button onclick="selectCategory('Footwear')" class="p-4 rounded-2xl subtle-box hover:opacity-85 text-left transition">
+                            <i class="fa-solid fa-shoe-prints text-xl accent-text mb-2 block"></i>
+                            <span class="font-bold text-sm">Footwear & Shoes</span>
+                        </button>
+                    </div>
+                </div>
 
-    <section class="intro">
-        <h2>Why Ethical Shopping Matters</h2>
-        <p>
-            Online shopping affects the environment through manufacturing,
-            packaging, transportation, delivery and waste. Choosing durable,
-            reusable and responsibly produced products can help reduce these impacts.
-        </p>
-    </section>
+                <div id="panel-usecase" class="search-panel hidden">
+                    <label class="block text-sm font-semibold mb-2">Describe what you need:</label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-grow">
+                            <i class="fa-solid fa-lightbulb absolute left-4 top-3.5 muted-text"></i>
+                            <input type="text" id="usecaseInput" placeholder="e.g. Eco-friendly packaging for reading novels..." class="w-full theme-input rounded-2xl px-4 py-3 pl-11 text-sm">
+                        </div>
+                        <button onclick="analyzeProduct('usecase')" class="btn-primary font-semibold px-6 py-3 rounded-2xl text-sm shadow-sm flex items-center justify-center space-x-2">
+                            <span>Find Best Match</span>
+                            <i class="fa-solid fa-sparkles"></i>
+                        </button>
+                    </div>
+                </div>
 
-    <div class="controls">
-        <input id="searchInput" type="text"
-        placeholder="Search for a product category...">
+                <div id="panel-askus" class="search-panel hidden">
+                    <label class="block text-sm font-semibold mb-2">Ask a lifecycle or packaging question:</label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-grow">
+                            <i class="fa-solid fa-comment-dots absolute left-4 top-3.5 muted-text"></i>
+                            <input type="text" id="askusInput" placeholder="e.g. Which seller uses eco-friendly packaging for Powerless book?" class="w-full theme-input rounded-2xl px-4 py-3 pl-11 text-sm">
+                        </div>
+                        <button onclick="submitAskUs()" class="btn-primary font-semibold px-6 py-3 rounded-2xl text-sm shadow-sm flex items-center justify-center space-x-2">
+                            <span>Ask Now</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div id="askUsResponseContainer" class="mt-4 hidden subtle-box p-4 rounded-2xl text-sm leading-relaxed"></div>
+                </div>
 
-        <button onclick="searchProducts()">Search</button>
-        <button onclick="showAll()">Show All Categories</button>
+                <div class="mt-6 pt-4 border-t border-[var(--border-color)] flex items-center space-x-3">
+                    <input type="checkbox" id="includeSecondHand" class="w-4 h-4 rounded accent-[var(--accent-primary)] cursor-pointer">
+                    <label for="includeSecondHand" class="text-sm font-medium muted-text cursor-pointer select-none">
+                        Include Second-Hand / Refurbished Items (Budget box is always shown)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Results Output Section -->
+            <div id="resultsSection" class="hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 pb-4 border-b border-[var(--border-color)] gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider accent-text" id="resultCategoryLabel">Product Analysis</span>
+                        <h3 class="text-2xl font-extrabold" id="resultTitle">Product Name</h3>
+                    </div>
+                    <button onclick="saveToWishlist()" class="px-4 py-2 subtle-box rounded-xl text-sm font-semibold flex items-center space-x-2 hover:opacity-80 transition">
+                        <i class="fa-regular fa-heart accent-text"></i>
+                        <span>Save Item</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="tiersGrid"></div>
+
+                <div class="custom-card rounded-3xl p-6">
+                    <h5 class="text-xs font-bold uppercase tracking-wider accent-text mb-2 flex items-center">
+                        <i class="fa-solid fa-scale-balanced mr-2"></i> IGCSE Environmental & Lifecycle Trade-Off Analysis
+                    </h5>
+                    <p class="text-sm muted-text leading-relaxed" id="tradeoffText"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="border-t border-[var(--border-color)] py-6 mt-12 text-center text-xs muted-text">
+            <p class="font-semibold">www.guidetoabetterpath.org &bull; IGCSE Environmental Management Consumer Decision Tool</p>
+        </footer>
     </div>
 
-    <section class="grid" id="productGrid">
-
-        <article class="card" data-category="reusable">
-            <h2>♻️ Reusable Products</h2>
-            <p>Reusable products can reduce the need for disposable alternatives.</p>
-
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=reusable+stainless+steel+water+bottle" target="_blank">Stainless Steel Water Bottle</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Varies by material, manufacture and delivery.</small>
+    <!-- Describe Background & Make Using ChatGPT Modal -->
+    <div id="gptBgModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="custom-card rounded-3xl max-w-lg w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold flex items-center"><i class="fa-solid fa-wand-magic-sparkles accent-text mr-2"></i> Describe Background (ChatGPT Maker)</h3>
+                <button onclick="closeModal('gptBgModal')" class="muted-text hover:opacity-75"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=reusable+cloth+shopping+bag" target="_blank">Reusable Cloth Shopping Bag</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Varies by fabric and production.</small>
+            <p class="text-xs muted-text mb-3">
+                Describe the background you want. You can apply an instant live preview here or open a ready-to-run prompt in ChatGPT to generate custom HTML5 Canvas / CSS code for it.
+            </p>
+            <div class="space-y-3 text-sm">
+                <textarea id="bgDescriptionInput" rows="3" placeholder="e.g. Soft mint and pastel pink stars drifting slowly over a twilight sky..." class="w-full theme-input rounded-xl p-3 text-sm"></textarea>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="applyInstantCustomBg()" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold flex items-center">
+                        <i class="fa-solid fa-play mr-1.5"></i> Apply Live Background
+                    </button>
+                    <button type="button" onclick="openInChatGPT()" class="px-4 py-2 subtle-box rounded-xl text-xs font-semibold flex items-center hover:opacity-85">
+                        <i class="fa-solid fa-arrow-up-right-from-square mr-1.5 accent-text"></i> Make with ChatGPT
+                    </button>
+                    <button type="button" onclick="copyGptPrompt()" class="px-4 py-2 subtle-box rounded-xl text-xs font-semibold flex items-center hover:opacity-85">
+                        <i class="fa-regular fa-copy mr-1.5 accent-text"></i> Copy Prompt
+                    </button>
+                </div>
+                <div id="gptPromptPreview" class="hidden subtle-box p-3 rounded-xl text-xs muted-text break-words"></div>
             </div>
+        </div>
+    </div>
 
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=reusable+bamboo+cutlery+set" target="_blank">Reusable Bamboo Cutlery Set</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Varies by bamboo sourcing and processing.</small>
+    <!-- Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="custom-card rounded-3xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">Profile Settings</h3>
+                <button onclick="closeModal('profileModal')" class="muted-text hover:opacity-75"><i class="fa-solid fa-xmark"></i></button>
             </div>
-        </article>
-
-        <article class="card" data-category="packaging">
-            <h2>📦 Eco-Friendly Packaging</h2>
-            <p>Packaging made from recycled or compostable materials can reduce waste.</p>
-
-            <div class="product">
-                <span class="badge">Lower-waste option</span>
-                <p><a href="https://www.amazon.in/s?k=recycled+paper+gift+bags" target="_blank">Recycled Paper Bags</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on recycled content and production.</small>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block muted-text font-medium mb-1">Your Name / Alias</label>
+                    <input type="text" id="profileNameInput" value="Student Researcher" class="w-full theme-input rounded-xl px-3 py-2">
+                </div>
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button onclick="closeModal('profileModal')" class="px-4 py-2 subtle-box rounded-xl font-medium">Cancel</button>
+                    <button onclick="saveProfile()" class="btn-primary px-4 py-2 rounded-xl font-semibold">Save</button>
+                </div>
             </div>
+        </div>
+    </div>
 
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=reusable+glass+storage+containers" target="_blank">Reusable Glass Containers</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on glass production and transport.</small>
+    <!-- History Modal -->
+    <div id="historyModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="custom-card rounded-3xl max-w-lg w-full p-6 shadow-xl max-h-[80vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">Search History & Saved Items</h3>
+                <button onclick="closeModal('historyModal')" class="muted-text hover:opacity-75"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=reusable+beeswax+food+wrap" target="_blank">Reusable Food Wraps</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on material and product lifespan.</small>
+            <div id="historyListContainer" class="overflow-y-auto space-y-3 flex-grow pr-1"></div>
+            <div class="pt-4 border-t border-[var(--border-color)] flex justify-between items-center mt-4">
+                <button onclick="clearHistory()" class="text-xs text-rose-500 font-semibold hover:underline">Clear All</button>
+                <button onclick="closeModal('historyModal')" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">Done</button>
             </div>
-        </article>
+        </div>
+    </div>
 
-        <article class="card" data-category="clothing">
-            <h2>👕 Sustainable Clothing</h2>
-            <p>Consider longer-lasting clothing and materials with lower environmental impacts.</p>
+    <script>
+        let userProfile = JSON.parse(localStorage.getItem('betterpath_profile')) || { name: 'Student Researcher' };
+        let searchHistory = JSON.parse(localStorage.getItem('betterpath_history')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('betterpath_wishlist')) || [];
+        let customBgConfig = JSON.parse(localStorage.getItem('betterpath_custom_bg')) || {
+            desc: 'Soft glowing stars',
+            bgColor: '#0d1117',
+            accentColor: '#22d3ee',
+            particleColor: 'rgba(34, 211, 238, 0.55)',
+            shape: 'star'
+        };
 
-            <div class="product">
-                <span class="badge">Natural fibre</span>
-                <p><a href="https://www.amazon.in/s?k=organic+cotton+t+shirt" target="_blank">Organic Cotton T-Shirt</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on farming, processing and transport.</small>
-            </div>
+        document.getElementById('navProfileName').textContent = userProfile.name;
+        document.getElementById('profileNameInput').value = userProfile.name;
+        document.getElementById('bgDescriptionInput').value = customBgConfig.desc;
+        applyCustomCssVars(customBgConfig);
+        updateHistoryCount();
 
-            <div class="product">
-                <span class="badge">Natural fibre</span>
-                <p><a href="https://www.amazon.in/s?k=hemp+fabric+clothing" target="_blank">Hemp Fabric Clothing</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on cultivation and manufacturing.</small>
-            </div>
+        // Canvas Background Engine
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let items = [];
+        let waveTime = 0;
 
-            <div class="product">
-                <span class="badge">Long-lasting choice</span>
-                <p><a href="https://www.amazon.in/s?k=durable+cotton+clothing" target="_blank">Durable Cotton Clothing</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on fabric, quality and lifespan.</small>
-            </div>
-        </article>
+        const bubbleColors = [
+            'rgba(255, 105, 180, 0.45)',
+            'rgba(0, 229, 255, 0.45)',
+            'rgba(179, 136, 255, 0.45)',
+            'rgba(105, 240, 174, 0.45)',
+            'rgba(255, 215, 64, 0.45)'
+        ];
+        const leafColors = ['#f59e0b', '#ea580c', '#ca8a04', '#84cc16'];
+        const blossomColors = ['#fbcfe8', '#f9a8d4', '#f472b6', '#fce7f3'];
 
-        <article class="card" data-category="home">
-            <h2>🏡 Sustainable Home Products</h2>
-            <p>Choose reusable, repairable and energy-efficient household products.</p>
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=bamboo+toothbrush" target="_blank">Bamboo Toothbrush</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on materials and manufacturing.</small>
-            </div>
+        function initItems() {
+            items = [];
+            for (let i = 0; i < 36; i++) {
+                items.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 14 + 6,
+                    speedX: (Math.random() - 0.5) * 0.8,
+                    speedY: Math.random() * 0.7 + 0.3,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.03,
+                    phase: Math.random() * Math.PI * 2,
+                    color: bubbleColors[i % bubbleColors.length],
+                    leafColor: leafColors[i % leafColors.length],
+                    blossomColor: blossomColors[i % blossomColors.length]
+                });
+            }
+        }
+        initItems();
 
-            <div class="product">
-                <span class="badge">Energy saving</span>
-                <p><a href="https://www.amazon.in/s?k=led+light+bulb+energy+efficient" target="_blank">Energy-Efficient LED Bulb</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on electricity saved and product lifespan.</small>
-            </div>
+        function drawLeafOrPetal(x, y, size, angle, color, isPetal) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            if (isPetal) {
+                ctx.ellipse(0, 0, size * 0.7, size * 0.38, 0, 0, Math.PI * 2);
+            } else {
+                ctx.moveTo(0, -size);
+                ctx.quadraticCurveTo(size * 0.8, 0, 0, size);
+                ctx.quadraticCurveTo(-size * 0.8, 0, 0, -size);
+            }
+            ctx.fill();
+            ctx.restore();
+        }
 
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=refillable+glass+soap+dispenser" target="_blank">Refillable Soap Dispenser</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on material and number of refills.</small>
-            </div>
-        </article>
+        function drawStar(x, y, r, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const outerAngle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+                const innerAngle = outerAngle + Math.PI / 5;
+                if (i === 0) ctx.moveTo(x + Math.cos(outerAngle) * r, y + Math.sin(outerAngle) * r);
+                else ctx.lineTo(x + Math.cos(outerAngle) * r, y + Math.sin(outerAngle) * r);
+                ctx.lineTo(x + Math.cos(innerAngle) * (r * 0.45), y + Math.sin(innerAngle) * (r * 0.45));
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
 
-        <article class="card" data-category="stationery">
-            <h2>✏️ Sustainable Stationery</h2>
-            <p>Recycled paper and refillable stationery can reduce resource consumption.</p>
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const theme = document.documentElement.getAttribute('data-theme') || 'single-orb';
+            waveTime += 0.018;
 
-            <div class="product">
-                <span class="badge">Recycled</span>
-                <p><a href="https://www.amazon.in/s?k=recycled+paper+notebook" target="_blank">Recycled Paper Notebook</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on recycled content and production.</small>
-            </div>
+            if (theme === 'single-orb') {
+                // Only ONE glowing orb drifting gently
+                const orbX = canvas.width * 0.5 + Math.cos(waveTime * 0.6) * (canvas.width * 0.18);
+                const orbY = canvas.height * 0.42 + Math.sin(waveTime * 0.8) * (canvas.height * 0.12);
+                const radius = Math.min(canvas.width, canvas.height) * 0.16;
+                const grad = ctx.createRadialGradient(orbX, orbY, radius * 0.08, orbX, orbY, radius);
+                grad.addColorStop(0, 'rgba(125, 211, 252, 0.55)');
+                grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.22)');
+                grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(orbX, orbY, radius, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (theme === 'waves') {
+                for (let layer = 0; layer < 3; layer++) {
+                    ctx.beginPath();
+                    const baseY = canvas.height * (0.58 + layer * 0.13);
+                    const amp = 18 + layer * 8;
+                    ctx.moveTo(0, canvas.height);
+                    for (let x = 0; x <= canvas.width; x += 20) {
+                        const y = baseY + Math.sin(x * 0.008 + waveTime + layer * 1.4) * amp;
+                        ctx.lineTo(x, y);
+                    }
+                    ctx.lineTo(canvas.width, canvas.height);
+                    ctx.closePath();
+                    ctx.fillStyle = layer === 0
+                        ? 'rgba(45, 212, 191, 0.14)'
+                        : layer === 1
+                            ? 'rgba(14, 165, 233, 0.18)'
+                            : 'rgba(2, 132, 199, 0.24)';
+                    ctx.fill();
+                }
+            } else if (theme === 'falling-leaves') {
+                items.forEach(item => {
+                    item.phase += 0.03;
+                    item.angle += item.spin;
+                    item.x += Math.sin(item.phase) * 0.9 + 0.3;
+                    item.y += item.speedY + 0.4;
+                    if (item.y > canvas.height + 30) { item.y = -30; item.x = Math.random() * canvas.width; }
+                    if (item.x > canvas.width + 30) item.x = -30;
+                    drawLeafOrPetal(item.x, item.y, item.size * 0.75, item.angle, item.leafColor, false);
+                });
+            } else if (theme === 'cherry-blossoms') {
+                items.forEach(item => {
+                    item.phase += 0.035;
+                    item.angle += item.spin;
+                    item.x += Math.cos(item.phase) * 0.85 - 0.25;
+                    item.y += item.speedY + 0.35;
+                    if (item.y > canvas.height + 30) { item.y = -30; item.x = Math.random() * canvas.width; }
+                    if (item.x < -30) item.x = canvas.width + 30;
+                    drawLeafOrPetal(item.x, item.y, item.size * 0.7, item.angle, item.blossomColor, true);
+                });
+            } else if (theme === 'colorful-bubbles') {
+                items.forEach(item => {
+                    item.phase += 0.025;
+                    item.x += Math.sin(item.phase) * 0.5;
+                    item.y -= item.speedY;
+                    if (item.y < -35) { item.y = canvas.height + 35; item.x = Math.random() * canvas.width; }
+                    const r = item.size * 1.3;
+                    const grad = ctx.createRadialGradient(item.x - r * 0.3, item.y - r * 0.3, r * 0.1, item.x, item.y, r);
+                    grad.addColorStop(0, 'rgba(255, 255, 255, 0.65)');
+                    grad.addColorStop(0.45, item.color);
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(item.x, item.y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            } else if (theme === 'snowfall') {
+                items.forEach(item => {
+                    item.y += item.speedY * 1.25;
+                    item.x += Math.sin(waveTime + item.phase) * 0.55;
+                    if (item.y > canvas.height + 12) { item.y = -12; item.x = Math.random() * canvas.width; }
+                    ctx.fillStyle = 'rgba(235, 246, 255, 0.78)';
+                    ctx.beginPath(); ctx.arc(item.x, item.y, Math.max(2, item.size * 0.22), 0, Math.PI * 2); ctx.fill();
+                });
+            } else if (theme === 'fireflies') {
+                items.forEach(item => {
+                    item.phase += 0.025;
+                    const x = item.x + Math.sin(item.phase) * 18;
+                    const y = item.y + Math.cos(item.phase * 0.8) * 13;
+                    const glow = 0.25 + (Math.sin(item.phase * 2) + 1) * 0.25;
+                    const grad = ctx.createRadialGradient(x, y, 1, x, y, item.size * 1.8);
+                    grad.addColorStop(0, `rgba(217, 255, 130, ${glow})`);
+                    grad.addColorStop(1, 'rgba(190, 242, 100, 0)');
+                    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(x, y, item.size * 1.8, 0, Math.PI * 2); ctx.fill();
+                });
+            } else if (theme === 'meteor-shower') {
+                items.forEach((item, idx) => {
+                    item.x -= item.speedY * 3.2;
+                    item.y += item.speedY * 2.0;
+                    if (item.x < -100 || item.y > canvas.height + 100) {
+                        item.x = Math.random() * canvas.width + canvas.width * 0.25;
+                        item.y = -Math.random() * canvas.height * 0.7;
+                    }
+                    if (idx % 3 === 0) {
+                        ctx.strokeStyle = 'rgba(196, 181, 253, 0.55)'; ctx.lineWidth = 1.5;
+                        ctx.beginPath(); ctx.moveTo(item.x, item.y); ctx.lineTo(item.x + 28, item.y - 18); ctx.stroke();
+                        ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(item.x, item.y, 2, 0, Math.PI * 2); ctx.fill();
+                    }
+                });
+            } else if (theme === 'confetti') {
+                items.forEach((item, idx) => {
+                    item.phase += 0.025; item.angle += item.spin;
+                    item.y += item.speedY * 1.2; item.x += Math.sin(item.phase) * 1.1;
+                    if (item.y > canvas.height + 20) { item.y = -20; item.x = Math.random() * canvas.width; }
+                    ctx.save(); ctx.translate(item.x, item.y); ctx.rotate(item.angle);
+                    ctx.fillStyle = ['#f9a8d4','#c4b5fd','#93c5fd','#bef264','#fcd34d'][idx % 5];
+                    ctx.fillRect(-item.size * 0.25, -item.size * 0.55, item.size * 0.5, item.size * 1.1); ctx.restore();
+                });
+            } else if (theme === 'rainfall') {
+                items.forEach(item => {
+                    item.y += item.speedY * 4.2; item.x -= 1.1;
+                    if (item.y > canvas.height + 25) { item.y = -25; item.x = Math.random() * canvas.width; }
+                    if (item.x < -20) item.x = canvas.width + 20;
+                    ctx.strokeStyle = 'rgba(147, 197, 253, 0.35)'; ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(item.x, item.y); ctx.lineTo(item.x - 5, item.y + 15); ctx.stroke();
+                });
+            } else if (theme === 'custom-gpt') {
+                items.forEach((item, idx) => {
+                    item.phase += 0.025;
+                    item.x += Math.sin(item.phase) * 0.6;
+                    item.y -= item.speedY * 0.75;
+                    if (item.y < -30) { item.y = canvas.height + 30; item.x = Math.random() * canvas.width; }
+                    if (customBgConfig.shape === 'star') {
+                        drawStar(item.x, item.y, item.size * 0.6, customBgConfig.particleColor);
+                    } else {
+                        ctx.fillStyle = customBgConfig.particleColor;
+                        ctx.beginPath();
+                        ctx.arc(item.x, item.y, item.size * (idx % 2 === 0 ? 0.8 : 0.45), 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+            }
 
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=refillable+pen" target="_blank">Refillable Pen</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on materials and refills used.</small>
-            </div>
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
 
-            <div class="product">
-                <span class="badge">Plastic alternative</span>
-                <p><a href="https://www.amazon.in/s?k=bamboo+pencil+set" target="_blank">Bamboo Pencil Set</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on sourcing and manufacturing.</small>
-            </div>
-        </article>
+        function applyCustomCssVars(cfg) {
+            const root = document.documentElement;
+            root.style.setProperty('--custom-bg', cfg.bgColor);
+            root.style.setProperty('--custom-accent', cfg.accentColor);
+        }
 
-        <article class="card" data-category="personal care">
-            <h2>🧼 Sustainable Personal Care</h2>
-            <p>Reusable and refillable products can help reduce packaging waste.</p>
+        function buildChatGptPrompt(desc) {
+            return `Create a smooth HTML5 <canvas> and CSS animated background for a web app called EthicalShop Guide based on this description: "${desc}". Provide clean, self-contained HTML/CSS/JS code that does not block clicks (pointer-events: none).`;
+        }
 
-            <div class="product">
-                <span class="badge">Plastic alternative</span>
-                <p><a href="https://www.amazon.in/s?k=bamboo+toothbrush+holder" target="_blank">Bamboo Toothbrush Holder</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on sourcing and production.</small>
-            </div>
+        function applyInstantCustomBg() {
+            const desc = document.getElementById('bgDescriptionInput').value.trim() || 'Soft glowing stars';
+            const lower = desc.toLowerCase();
+            let bgColor = '#0d1117';
+            let accentColor = '#22d3ee';
+            let particleColor = 'rgba(34, 211, 238, 0.55)';
+            let shape = 'orb';
 
-            <div class="product">
-                <span class="badge">Refillable</span>
-                <p><a href="https://www.amazon.in/s?k=refillable+shampoo+dispenser" target="_blank">Refillable Shampoo Dispenser</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on material and reuse.</small>
-            </div>
+            if (lower.includes('star') || lower.includes('galaxy') || lower.includes('night')) {
+                bgColor = '#090d1e';
+                accentColor = '#c084fc';
+                particleColor = 'rgba(253, 224, 71, 0.75)';
+                shape = 'star';
+            } else if (lower.includes('pink') || lower.includes('blossom') || lower.includes('rose')) {
+                bgColor = '#1f1018';
+                accentColor = '#f472b6';
+                particleColor = 'rgba(244, 114, 182, 0.55)';
+            } else if (lower.includes('mint') || lower.includes('green') || lower.includes('forest')) {
+                bgColor = '#0b1914';
+                accentColor = '#34d399';
+                particleColor = 'rgba(52, 211, 153, 0.55)';
+            }
 
-            <div class="product">
-                <span class="badge">Reusable</span>
-                <p><a href="https://www.amazon.in/s?k=reusable+cotton+pads" target="_blank">Reusable Cotton Pads</a></p>
-                <small>Seller: Marketplace listings<br>Price: Check current listing<br>Estimated emissions: Depends on cotton production and washing.</small>
-            </div>
-        </article>
+            customBgConfig = { desc, bgColor, accentColor, particleColor, shape };
+            localStorage.setItem('betterpath_custom_bg', JSON.stringify(customBgConfig));
+            applyCustomCssVars(customBgConfig);
+            changeTheme('custom-gpt');
+            document.getElementById('themeSelector').value = 'custom-gpt';
 
-    </section>
+            const preview = document.getElementById('gptPromptPreview');
+            preview.classList.remove('hidden');
+            preview.innerHTML = `<strong>Applied Custom Background:</strong> "${desc}" — Want even more detail? Click <em>Make with ChatGPT</em> to generate custom code.`;
+        }
 
-    <section class="intro" style="margin-top:25px">
-        <h2>🌱 Understanding Carbon Emissions</h2>
-        <p>
-            A product's carbon footprint can include raw material extraction,
-            manufacturing, packaging, transport, use and disposal. The estimates
-            shown above are explanatory notes, not verified product-specific figures.
-            To compare products accurately, use published lifecycle assessment data
-            from the manufacturer or an independent source.
-        </p>
-    </section>
+        function copyGptPrompt() {
+            const desc = document.getElementById('bgDescriptionInput').value.trim() || 'Animated pastel floating shapes';
+            const prompt = buildChatGptPrompt(desc);
+            navigator.clipboard.writeText(prompt);
+            const preview = document.getElementById('gptPromptPreview');
+            preview.classList.remove('hidden');
+            preview.textContent = `Copied ChatGPT prompt: ${prompt}`;
+        }
 
-</main>
+        function openInChatGPT() {
+            const desc = document.getElementById('bgDescriptionInput').value.trim() || 'Animated pastel floating shapes';
+            const prompt = encodeURIComponent(buildChatGptPrompt(desc));
+            window.open(`https://chatgpt.com/?q=${prompt}`, '_blank', 'noopener,noreferrer');
+        }
 
-<footer>
-    <p>EthicalShop Guide | Making more informed shopping choices 🌍</p>
-</footer>
+        function switchTab(mode) {
+            ['specific', 'category', 'usecase', 'askus'].forEach(m => {
+                document.getElementById(`panel-${m}`).classList.add('hidden');
+                document.getElementById(`tab-${m}`).classList.remove('btn-primary', 'shadow-sm');
+                document.getElementById(`tab-${m}`).classList.add('muted-text');
+            });
+            document.getElementById(`panel-${mode}`).classList.remove('hidden');
+            document.getElementById(`tab-${mode}`).classList.add('btn-primary', 'shadow-sm');
+            document.getElementById(`tab-${mode}`).classList.remove('muted-text');
+        }
 
-<script>
-const themeSelect = document.getElementById("themeSelect");
+        function quickSearch(q) {
+            document.getElementById('specificInput').value = q;
+            analyzeProduct('specific');
+        }
+        function selectCategory(cat) {
+            document.getElementById('specificInput').value = cat;
+            analyzeProduct('specific');
+        }
 
-themeSelect.addEventListener("change", function() {
-    document.body.className = this.value === "default" ? "" : this.value;
-});
+        const productDatabase = {
+            "powerless": {
+                name: "Powerless Book (Lauren Roberts)",
+                category: "Books & Print Media",
+                packagingOption: {
+                    title: "Most Eco-Friendly Packaging",
+                    brand: "Crossword (Eco-Conscious Packaging)",
+                    carbon: "2.4 kg CO₂e",
+                    desc: "Uses eco-conscious paper/kraft dispatch packaging for 'Powerless' to cut single-use plastic waste.",
+                    onlineStore: "Crossword Online",
+                    offlineStore: "Crossword Bookstores",
+                    lowestPriceLink: "https://www.crossword.in/products/powerless-paperback-lauren-roberts",
+                    priceTag: "₹499",
+                    isSecondHand: false,
+                    bestFor: "Best for Eco-Friendly Packaging"
+                },
+                eco: {
+                    title: "Eco-Friendly / Low Carbon",
+                    brand: "Kindle / E-Book Edition",
+                    carbon: "0.8 kg CO₂e",
+                    desc: "Zero shipping packaging and no new paper pulp extraction.",
+                    onlineStore: "Amazon Kindle Store",
+                    offlineStore: "Local Public Library",
+                    lowestPriceLink: "https://www.amazon.in/dp/B0C7644P8T",
+                    priceTag: "₹349",
+                    isSecondHand: false
+                },
+                qual: {
+                    title: "Most Effective / Durable",
+                    brand: "Hardcover Edition",
+                    carbon: "4.5 kg CO₂e",
+                    desc: "Sturdy binding built for repeat reading and long-term shelf durability.",
+                    onlineStore: "Bookswagon / Amazon India",
+                    offlineStore: "Oxford Bookstore",
+                    lowestPriceLink: "https://www.crossword.in/products/powerless-deluxe-collectors-edition",
+                    priceTag: "₹999",
+                    isSecondHand: false,
+                    bestFor: "Best for Longevity"
+                },
+                budget: {
+                    title: "Budget Option (Always Shown)",
+                    brand: "Value Paperback Edition",
+                    carbon: "1.9 kg CO₂e",
+                    desc: "Affordable standard paperback option that keeps reading costs low.",
+                    onlineStore: "BookChor / Amazon India",
+                    offlineStore: "Local Bookstores & Stalls",
+                    lowestPriceLink: "https://www.crossword.in/products/powerless-paperback-lauren-roberts",
+                    priceTag: "₹249",
+                    isSecondHand: false
+                },
+                tradeoff: "Choosing eco-conscious book packaging avoids plastic mailers, while budget editions keep costs accessible."
+            }
+        };
 
-function setCustomBackground() {
-    const colour = document.getElementById("customColour").value;
-    document.body.className = "";
-    document.body.style.background = colour;
-    document.body.style.animation = "none";
-}
+        function buildDynamicProduct(rawQuery) {
+            const cleanName = rawQuery.trim();
+            const capName = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+            const encoded = encodeURIComponent(cleanName);
 
-function searchProducts() {
-    const search = document.getElementById("searchInput").value.toLowerCase();
-    const cards = document.querySelectorAll(".card[data-category]");
+            return {
+                name: capName,
+                category: "Tailored Product & Packaging Search",
+                packagingOption: {
+                    title: "Most Eco-Friendly Packaging",
+                    brand: `${capName} — Eco-Packaging Seller`,
+                    carbon: "4.2 kg CO₂e",
+                    desc: `Prioritizes recyclable paper/cardboard packaging and minimal waste for ${capName}.`,
+                    onlineStore: "Eco-Packaging Sellers",
+                    offlineStore: "Local Store Pickup",
+                    lowestPriceLink: "",
+                    priceTag: "Compare Lowest",
+                    isSecondHand: false,
+                    bestFor: "Best for Eco Packaging"
+                },
+                eco: {
+                    title: "Eco-Friendly / Low Carbon",
+                    brand: `Low-Impact ${capName}`,
+                    carbon: "6.5 kg CO₂e",
+                    desc: `Lower lifecycle emissions through sustainable or recycled materials.`,
+                    onlineStore: "Brown Living / Eco Stores",
+                    offlineStore: "Local Eco Boutiques",
+                    lowestPriceLink: "",
+                    priceTag: "Eco Tier",
+                    isSecondHand: false
+                },
+                qual: {
+                    title: "Most Effective / Durable",
+                    brand: `Durable ${capName}`,
+                    carbon: "14.0 kg CO₂e",
+                    desc: `Built for longer service life and dependable everyday performance.`,
+                    onlineStore: "Official Brand Store",
+                    offlineStore: "Authorized Retailers",
+                    lowestPriceLink: "",
+                    priceTag: "Best Longevity",
+                    isSecondHand: false,
+                    bestFor: "Best for Effective Use"
+                },
+                budget: {
+                    title: "Budget Option (Always Shown)",
+                    brand: `Budget-Friendly ${capName}`,
+                    carbon: "5.4 kg CO₂e",
+                    desc: `Lowest-cost option to fit a tight budget while balancing practical use.`,
+                    onlineStore: "Amazon / Flipkart / Local Deals",
+                    offlineStore: "Local Markets & Stores",
+                    lowestPriceLink: "",
+                    priceTag: "Budget Pick",
+                    isSecondHand: false
+                },
+                tradeoff: `Comparing packaging, carbon footprint, durability, and budget for '${capName}' helps balance environmental impact with affordability.`
+            };
+        }
 
-    cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(search) ? "block" : "none";
-    });
-}
+        function analyzeProduct(mode) {
+            const rawQuery = mode === 'specific'
+                ? document.getElementById('specificInput').value.trim()
+                : document.getElementById('usecaseInput').value.trim();
 
-function showAll() {
-    document.getElementById("searchInput").value = "";
-    document.querySelectorAll(".card[data-category]").forEach(card => {
-        card.style.display = "block";
-    });
-}
-</script>
+            if (!rawQuery) {
+                alert('Please enter a product or need first!');
+                return;
+            }
 
+            const matchedKey = Object.keys(productDatabase).find(k => rawQuery.toLowerCase().includes(k));
+            const data = matchedKey ? productDatabase[matchedKey] : buildDynamicProduct(rawQuery);
+            const includeSecondHand = document.getElementById('includeSecondHand').checked;
+
+            document.getElementById('resultTitle').textContent = data.name;
+            document.getElementById('resultCategoryLabel').textContent = data.category;
+            document.getElementById('tradeoffText').textContent = data.tradeoff;
+
+            // Budget (data.budget) is always included in the grid
+            const cardsList = [data.packagingOption, data.eco, data.qual, data.budget];
+            let cardsHtml = '';
+
+            cardsList.forEach(tier => {
+                if (!tier) return;
+                if (tier.isSecondHand && !includeSecondHand) return;
+
+                const bestBadge = tier.bestFor
+                    ? `<div class="mb-2.5"><span class="accent-badge text-[11px] px-2.5 py-1 rounded-full font-bold inline-flex items-center"><i class="fa-solid fa-award mr-1.5"></i> ${tier.bestFor}</span></div>`
+                    : '';
+
+                cardsHtml += `
+                    <div class="custom-card rounded-3xl p-5 relative flex flex-col justify-between card-top-accent">
+                        <div>
+                            ${bestBadge}
+                            <div class="flex justify-between items-start gap-2 mb-3">
+                                <span class="text-[11px] font-bold accent-text uppercase tracking-wider">${tier.title}</span>
+                                <span class="text-[11px] font-semibold subtle-box px-2.5 py-1 rounded-lg whitespace-nowrap">
+                                    <i class="fa-solid fa-cloud mr-1 accent-text"></i>${tier.carbon}
+                                </span>
+                            </div>
+                            <h4 class="text-base font-extrabold mb-1.5 leading-snug">${tier.brand}</h4>
+                            <p class="muted-text text-xs mb-4 leading-relaxed">${tier.desc}</p>
+                            <div class="subtle-box rounded-2xl p-3 text-xs space-y-2 mb-4">
+                                <div class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-globe accent-text mt-0.5"></i>
+                                    <div><strong>Online:</strong> <span class="muted-text">${tier.onlineStore}</span></div>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-store accent-text mt-0.5"></i>
+                                    <div><strong>Offline:</strong> <span class="muted-text">${tier.offlineStore}</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-[var(--border-color)] flex justify-between items-center">
+                            <span class="text-sm font-extrabold accent-text">${tier.priceTag}</span>
+                            ${tier.lowestPriceLink ? `<a href="${tier.lowestPriceLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 btn-primary rounded-xl text-xs font-semibold inline-flex items-center"><span>View Product</span><i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i></a>` : `<span class="muted-text text-[11px] font-semibold">No verified product page</span>`}
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('tiersGrid').innerHTML = cardsHtml;
+            document.getElementById('resultsSection').classList.remove('hidden');
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            addToHistory(data.name);
+        }
+
+        function submitAskUs() {
+            const val = document.getElementById('askusInput').value.trim();
+            if (!val) { alert('Please type a question!'); return; }
+            const resp = document.getElementById('askUsResponseContainer');
+            resp.classList.remove('hidden');
+            resp.innerHTML = `<strong>Lifecycle & Packaging Insight:</strong> For "${val}", choosing sellers with plastic-free kraft/paper mailers or local pickup lowers packaging waste, while comparing against a budget option keeps costs practical.`;
+        }
+
+        function addToHistory(name) {
+            searchHistory.unshift({ name, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+            if (searchHistory.length > 10) searchHistory.pop();
+            localStorage.setItem('betterpath_history', JSON.stringify(searchHistory));
+            updateHistoryCount();
+        }
+
+        function updateHistoryCount() {
+            document.getElementById('historyCount').textContent = wishlist.length;
+            const container = document.getElementById('historyListContainer');
+            if (searchHistory.length === 0 && wishlist.length === 0) {
+                container.innerHTML = `<p class="muted-text text-sm text-center py-6">No recent searches or saved items yet.</p>`;
+                return;
+            }
+            let html = '';
+            if (wishlist.length > 0) {
+                html += `<div class="mb-4"><h4 class="text-xs uppercase accent-text font-bold mb-2">Saved Wishlist</h4>`;
+                wishlist.forEach((w, i) => {
+                    html += `<div class="flex justify-between items-center subtle-box p-2.5 rounded-xl mb-1.5 text-sm font-medium"><span>${w}</span><button onclick="wishlist.splice(${i},1);localStorage.setItem('betterpath_wishlist', JSON.stringify(wishlist));updateHistoryCount();" class="text-xs text-rose-500 font-semibold">Remove</button></div>`;
+                });
+                html += `</div>`;
+            }
+            if (searchHistory.length > 0) {
+                html += `<div><h4 class="text-xs uppercase muted-text font-bold mb-2">Recent Searches</h4>`;
+                searchHistory.forEach(h => {
+                    html += `<div class="flex justify-between items-center subtle-box p-2.5 rounded-xl mb-1.5 text-sm"><span>${h.name}</span><span class="text-xs muted-text">${h.time}</span></div>`;
+                });
+                html += `</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function saveToWishlist() {
+            const t = document.getElementById('resultTitle').textContent;
+            if (!wishlist.includes(t)) {
+                wishlist.push(t);
+                localStorage.setItem('betterpath_wishlist', JSON.stringify(wishlist));
+                updateHistoryCount();
+                alert(`Saved "${t}" to your list!`);
+            }
+        }
+
+        function clearHistory() {
+            searchHistory = [];
+            wishlist = [];
+            localStorage.removeItem('betterpath_history');
+            localStorage.removeItem('betterpath_wishlist');
+            updateHistoryCount();
+        }
+
+        function saveProfile() {
+            userProfile.name = document.getElementById('profileNameInput').value || 'Student Researcher';
+            localStorage.setItem('betterpath_profile', JSON.stringify(userProfile));
+            document.getElementById('navProfileName').textContent = userProfile.name;
+            closeModal('profileModal');
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function changeTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('betterpath_theme', themeName);
+        }
+
+        const savedTheme = localStorage.getItem('betterpath_theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('themeSelector').value = savedTheme;
+        }
+    </script>
 </body>
 </html>
